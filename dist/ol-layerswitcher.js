@@ -481,6 +481,11 @@ class LayerSwitcher extends Control {
                 if (zoom <= lyr.getMinZoom() || zoom > lyr.getMaxZoom()) {
                     label.className += ' disabled';
                 }
+                li.appendChild(label);
+                if(lyr.get('extraLabel')){
+                    label.appendChild(lyr.get('extraLabel'));
+                }
+
             }
             li.appendChild(label);
         }

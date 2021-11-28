@@ -483,7 +483,9 @@ class LayerSwitcher extends Control {
                 }
                 li.appendChild(label);
                 if(lyr.get('extraLabel')){
-                    label.appendChild(lyr.get('extraLabel'));
+                    var div = lyr.get('extraLabel');
+                    label.appendChild(div);
+                    div.style.display = _input.checked ? 'block' : 'none';
                 }
 
             }

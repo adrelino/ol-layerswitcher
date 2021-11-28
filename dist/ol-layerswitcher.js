@@ -472,6 +472,10 @@ var LayerSwitcher = function (_Control) {
         value: function setVisible_(map, lyr, visible, groupSelectStyle) {
             // console.log(lyr.get('title'), visible, groupSelectStyle);
             lyr.setVisible(visible);
+            if(lyr.get('extraLabel')){
+                var div = lyr.get('extraLabel');
+                div.style.display = visible ? 'block' : 'none';
+            }    
             if (visible && lyr.get('type') === 'base') {
                 // Hide all other base layers regardless of grouping
                 LayerSwitcher.forEachRecursive(map, function (l, _idx, _arr) {
@@ -565,7 +569,9 @@ var LayerSwitcher = function (_Control) {
                 }
                 li.appendChild(label);
                 if(lyr.get('extraLabel')){
-                    label.appendChild(lyr.get('extraLabel'));
+                    var div = lyr.get('extraLabel');
+                    label.appendChild(div);
+                    div.style.display = _input.checked ? 'block' : 'none';
                 }
 
             }

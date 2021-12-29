@@ -263,6 +263,10 @@ interface BaseLayerOptions extends OlLayerBaseOptions {
      */
     title?: string;
     /**
+     * Additional div below layer checkbox / title.
+     */
+    extraLabel?: HTMLElement;
+    /**
      * Type of the layer, a layer of `type: 'base'` is treated as a base map
      * layer by the LayerSwitcher and is displayed with a radio button
      */

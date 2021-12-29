@@ -314,11 +314,15 @@ export default class LayerSwitcher extends Control {
     const ul = document.createElement('ul');
     panel.appendChild(ul);
     // passing two map arguments instead of lyr as we're passing the map as the root of the layers tree
-    LayerSwitcher.renderLayers_(map, map, ul, options, function render(
-      _changedLyr: BaseLayer
-    ) {
-      LayerSwitcher.renderPanel(map, panel, options);
-    });
+    LayerSwitcher.renderLayers_(
+      map,
+      map,
+      ul,
+      options,
+      function render(_changedLyr: BaseLayer) {
+        LayerSwitcher.renderPanel(map, panel, options);
+      }
+    );
 
     // Create the event.
     const rendercomplete_event = new Event('rendercomplete');
@@ -605,12 +609,11 @@ export default class LayerSwitcher extends Control {
 
       li.appendChild(label);
 
-      if ( lyr.get('extraLabel') ) {
+      if (lyr.get('extraLabel')) {
         const div = lyr.get('extraLabel');
         label.appendChild(div);
         div.style.display = input.checked ? 'block' : 'none';
       }
-
     }
 
     return li;
@@ -666,13 +669,14 @@ export default class LayerSwitcher extends Control {
    * @returns {String} UUID
    */
   static uuid(): string {
-    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (
-      c
-    ) {
-      const r = (Math.random() * 16) | 0,
-        v = c == 'x' ? r : (r & 0x3) | 0x8;
-      return v.toString(16);
-    });
+    return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(
+      /[xy]/g,
+      function (c) {
+        const r = (Math.random() * 16) | 0,
+          v = c == 'x' ? r : (r & 0x3) | 0x8;
+        return v.toString(16);
+      }
+    );
   }
 
   /**

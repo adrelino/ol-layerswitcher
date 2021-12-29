@@ -36,6 +36,7 @@
     "doc": "documentation readme src/ol-layerswitcher.ts  --quiet=true --access=public --access=undefined --section=API --parse-extension ts && node scripts/external-links.js README.md && prettier --write README.md",
     "lint": "eslint src/*.ts examples && prettier --check src examples",
     "format": "eslint --fix src/*.ts examples && prettier --write src examples",
+    "build-es6": "tsc && cp tmp/ol-layerswitcher.js dist/ol-layerswitcher.mjs",
     "build": "npm run lint && tsc --pretty && npm run doc && rollup --config rollup.config.js && cp src/ol-layerswitcher.css dist/"
   },
   "peerDependencies": {

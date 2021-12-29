@@ -474,6 +474,10 @@ export default class LayerSwitcher extends Control {
   ): void {
     // console.log(lyr.get('title'), visible, groupSelectStyle);
     lyr.setVisible(visible);
+    if (lyr.get('extraLabel')) {
+      const div = lyr.get('extraLabel');
+      div.style.display = visible ? 'block' : 'none';
+    }
     if (visible && lyr.get('type') === 'base') {
       // Hide all other base layers regardless of grouping
       LayerSwitcher.forEachRecursive(map, function (l, _idx, _arr) {
@@ -600,6 +604,13 @@ export default class LayerSwitcher extends Control {
       }
 
       li.appendChild(label);
+
+      if ( lyr.get('extraLabel') ) {
+        const div = lyr.get('extraLabel');
+        label.appendChild(div);
+        div.style.display = input.checked ? 'block' : 'none';
+      }
+
     }
 
     return li;
@@ -821,6 +832,10 @@ interface BaseLayerOptions extends OlLayerBaseOptions {
    * Title of the layer displayed in the LayerSwitcher panel
    */
   title?: string;
+  /**
+   * Additional div below layer checkbox / title.
+   */
+  extraLabel?: HTMLElement;
   /**
    * Type of the layer, a layer of `type: 'base'` is treated as a base map
    * layer by the LayerSwitcher and is displayed with a radio button

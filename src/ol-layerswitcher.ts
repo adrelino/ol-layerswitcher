@@ -197,6 +197,7 @@ export default class LayerSwitcher extends Control {
       }
       if (this.activationMode !== 'click') {
         this.mapListeners.push(
+          // @ts-ignore: https://github.com/openlayers/openlayers/issues/9143
           map.on('pointerdown', () => {
             this.hidePanel();
           }) as EventsKey
@@ -539,6 +540,10 @@ export default class LayerSwitcher extends Control {
       }
 
       label.innerHTML = lyrTitle;
+      if (lyr.get('extraLabel')) {
+        const div = lyr.get('extraLabel');
+        label.appendChild(div);
+      }
       li.appendChild(label);
       const ul = document.createElement('ul');
       li.appendChild(ul);

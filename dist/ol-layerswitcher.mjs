@@ -421,6 +421,10 @@ export default class LayerSwitcher extends Control {
                 label.htmlFor = checkboxId;
             }
             label.innerHTML = lyrTitle;
+            if (lyr.get('extraLabel')) {
+                const div = lyr.get('extraLabel');
+                label.appendChild(div);
+            }
             li.appendChild(label);
             const ul = document.createElement('ul');
             li.appendChild(ul);

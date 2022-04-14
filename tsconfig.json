@@ -3,6 +3,7 @@
     "declaration": true,
     "declarationDir": "./dist",
     "allowJs": true,
+    "moduleResolution": "node",
     "baseUrl": "./",
     "outDir": "./tmp",
     "target": "es6",

@@ -53,7 +53,7 @@ const CSS_PREFIX = 'layer-switcher-';
  * ```
  *
  * @constructor
- * @extends {ol/control/Control~Control}
+ * @extends {Control}
  * @param opt_options LayerSwitcher options, see  [LayerSwitcher Options](#options) and [RenderOptions](#renderoptions) which LayerSwitcher `Options` extends for more details.
  */
 export default class LayerSwitcher extends Control {
@@ -128,7 +128,7 @@ export default class LayerSwitcher extends Control {
                 evt.preventDefault();
             };
             this.panel.onmouseout = (evt) => {
-                if (!this.panel.contains(evt.relatedTarget)) {
+                if (!this.panel.contains(/** @type {HTMLElement} */(evt.relatedTarget))) {
                     this.hidePanel();
                 }
             };
